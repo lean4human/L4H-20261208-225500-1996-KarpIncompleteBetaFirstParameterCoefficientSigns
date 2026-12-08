@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-225500-1996-KarpIncompleteBetaFirstParameterCoefficientSigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the normalized incomplete beta function\n$$\nI_x(a,b)=\\frac{\\int_0^x t^{a-1}(1-t)^{b-1}\\,dt}{\\int_0^1 t^{a-1}(1-t)^{b-1}\\,dt},\n$$\nequation (1) gives the power series\n$$\ng(a,b;x)=x^{-a}(1-x)^{-b}I_x(a,b)=\\sum_{j=0}^{\\infty} c_j(a,b)x^j,\n\\qquad\nc_j(t,b)=\\frac{\\Gamma(t+b+j)}{\\Gamma(b)\\Gamma(t+j+1)}.\n$$\nFor positive real shifts $\\alpha,\\beta$, let $\\psi_n$ be the coefficient of $x^n$ in\n$$\ng(a+\\alpha,b;x)g(a+\\beta,b;x)-g(a,b;x)g(a+\\alpha+\\beta,b;x).\n$$\nEquivalently, by equation (6),\n$$\n\\psi_n=\\sum_{k=0}^n \\bigl[c_k(a+\\alpha,b)c_{n-k}(a+\\beta,b)\n-c_k(a,b)c_{n-k}(a+\\alpha+\\beta,b)\\bigr].\n$$\nIs it true that for every $a,b,\\alpha,\\beta>0$ and every integer $n\\ge0$,\n$$\n0<b<1\\implies\\psi_n<0,\\qquad\nb>1\\implies\\psi_n>0?\n$$\nThese two strict coefficient sign assertions express strict coefficient-wise Wright log-convexity and strict coefficient-wise Wright log-concavity, respectively, of $a\\mapsto g(a,b;x)$ as in Conjecture 2.",
+          "title": "Karp’s Conjecture 2 on first-parameter coefficient signs of the normalized incomplete beta function",
+          "value": "Coefficient signs strengthen the known pointwise log-concavity and log-convexity inequalities for the normalized incomplete beta function by controlling every degree of its normalized Turánian for arbitrary positive real shifts."
+        },
+        "zh": {
+          "statement": "设归一化不完全 Beta 函数为\n$$\nI_x(a,b)=\\frac{\\int_0^x t^{a-1}(1-t)^{b-1}\\,dt}{\\int_0^1 t^{a-1}(1-t)^{b-1}\\,dt}\n$$\n由式 (1)，有幂级数展开\n$$\ng(a,b;x)=x^{-a}(1-x)^{-b}I_x(a,b)=\\sum_{j=0}^{\\infty} c_j(a,b)x^j,\n\\qquad\nc_j(t,b)=\\frac{\\Gamma(t+b+j)}{\\Gamma(b)\\Gamma(t+j+1)}\n$$\n对正实数位移 $\\alpha,\\beta$，记下列差式中 $x^n$ 的系数为 $\\psi_n$\n$$\ng(a+\\alpha,b;x)g(a+\\beta,b;x)-g(a,b;x)g(a+\\alpha+\\beta,b;x)\n$$\n等价地，由式 (6)，\n$$\n\\psi_n=\\sum_{k=0}^n \\bigl[c_k(a+\\alpha,b)c_{n-k}(a+\\beta,b)\n-c_k(a,b)c_{n-k}(a+\\alpha+\\beta,b)\\bigr]\n$$\n对任意 $a,b,\\alpha,\\beta>0$ 及任意非负整数 $n$，是否恒有\n$$\n0<b<1\\implies\\psi_n<0,\\qquad\nb>1\\implies\\psi_n>0\n$$\n这两个严格系数符号命题分别表达猜想 2 中 $a\\mapsto g(a,b;x)$ 的严格逐系数 Wright 对数凸性和严格逐系数 Wright 对数凹性。",
+          "title": "Karp 猜想 2：归一化不完全 Beta 函数第一参数的逐系数符号",
+          "value": "该猜想要求在任意正实数位移下，控制归一化不完全 Beta 函数的归一化 Turán 差式的每一项系数，从而加强已有的逐点对数凹凸性结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. B. Karp"
+        ],
+        "locator": "arXiv:1509.05120v1, §3, Conjecture 2 (p. 10), with equations (1) (p. 3), (5) and (6) (p. 9).",
+        "path": "README.md",
+        "prior_credit": "Karp posed Conjecture 2 in the 2015 preprint. In Corollary 1 he records the strict negativity for all positive real shifts when 0<b<1 (from Kalmykov–Karp [10, Theorem 3]) and strict positivity when b>1 for positive integral alpha with beta≥alpha−1 and beta>0, with references [10] and [11]. The full above-one branch with arbitrary positive real shifts is left conjectural there. TrureTuring contributors prove both branches in D5.S3.Analytic.IncompleteBetaShape.Result.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e using a beta-mixture and shape-imbalance comparison.",
+        "revision": "7701e5af6dd3a0ffdfbffd5e77ea757fec7231df",
+        "sha256": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7"
+      },
+      "state": "preparing",
+      "target_digest": "ec6220f7b371e41d86ee237e5231cb553fc0840e2ac48730a971218be2e4b3ad"
+    }
+  }
 }
