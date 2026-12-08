@@ -24,6 +24,30 @@
           "value": "该猜想要求在任意正实数位移下，控制归一化不完全 Beta 函数的归一化 Turán 差式的每一项系数，从而加强已有的逐点对数凹凸性结论。"
         }
       },
+      "review": {
+        "boundary_cases": "The zeroth coefficient is included. At b=1 the normalized series coefficients equal 1 and the difference vanishes, outside the two strict implications.",
+        "correspondence": {
+          "conclusion": "Strict negativity for 0<b<1 and strict positivity for b>1. These are the two coefficient-wise Wright conditions under the definition after (5).",
+          "correspondence": "The Lean coefficient and convolution agree term by term with (1) and (6). The two implications share the positivity and index quantifiers, which matches the source.",
+          "definitions": "The normalized series coefficient is Γ(t+b+j)/(Γ(b)Γ(t+j+1)). Its first-parameter Turánian has the finite Cauchy convolution difference psi.",
+          "hypotheses": "All four parameters are strictly positive reals. Every n is natural. The paper's 0<x<1 is the expansion domain and the coefficient is independent of x.",
+          "reviewer": "site-review-5xU6Y5LGD0DFb89SQ4aq6S-vOQeHqaAA5-26IOZNNb0",
+          "scope": "All of Conjecture 2, including arbitrary positive real shifts. Conjecture 1 applies to the second parameter and is a separate question.",
+          "source_statement": "D. B. Karp, arXiv:1509.05120v1, §3, p. 10, Conjecture 2, with equations (1), (5) and (6) on pp. 3 and 9."
+        },
+        "dependencies": "The target uses Mathlib's real Gamma function and finite sums. The coefficient reading follows from the common normalization factor and the Cauchy product.",
+        "domains": "a,b,α,β lie in the positive reals and n in ℕ. The finite convolution uses k in Finset.range (n+1).",
+        "evidence": {
+          "audit_sha256": "03c2dcd716460012c1f396033d5a922d5d5bd1b7c0f169871297bc70b7331c8b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "462e99b7207ac54861be97cb46b06a2c61441a877185adb77033283a9fa0090c"
+        },
+        "nonvacuity": "Both b intervals contain positive numbers. The four real parameters permit arbitrary positive shifts. The original x interval contains 1/2 and is immaterial to the values of the coefficients.",
+        "preparer": "site-publication-7701e5af6dd3a0ffdfbffd5e77ea757fec7231df",
+        "reviewer": "site-review-5xU6Y5LGD0DFb89SQ4aq6S-vOQeHqaAA5-26IOZNNb0",
+        "source_sha256": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7",
+        "target_digest": "ec6220f7b371e41d86ee237e5231cb553fc0840e2ac48730a971218be2e4b3ad"
+      },
       "source": {
         "authors": [
           "D. B. Karp"
@@ -34,7 +58,7 @@
         "revision": "7701e5af6dd3a0ffdfbffd5e77ea757fec7231df",
         "sha256": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec6220f7b371e41d86ee237e5231cb553fc0840e2ac48730a971218be2e4b3ad"
     }
   }
