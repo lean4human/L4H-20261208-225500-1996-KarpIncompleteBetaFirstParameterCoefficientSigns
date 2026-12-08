@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "c_j(t,b)=\\frac{\\Gamma(t+b+j)}{\\Gamma(b)\\Gamma(t+j+1)}.",
+      "id": "normalized-beta-coefficients",
+      "lean_fragment": "Real.Gamma (a + b + j) / (Real.Gamma b * Real.Gamma (a + j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g(a+\\alpha,b;x)g(a+\\beta,b;x)-g(a,b;x)g(a+\\alpha+\\beta,b;x).",
+      "id": "first-parameter-convolution",
+      "lean_fragment": "coeff (a + α) b k * coeff (a + β) b (n - k) -\n      coeff a b k * coeff (a + α + β) b (n - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0<b<1\\implies\\psi_n<0",
+      "id": "strict-negative-sign-below-one",
+      "lean_fragment": "b < 1 → KarpIncompleteBetaFirst.psi a b α β n < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b>1\\implies\\psi_n>0",
+      "id": "strict-positive-sign-above-one",
+      "lean_fragment": "1 < b → 0 < KarpIncompleteBetaFirst.psi a b α β n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7701e5af6dd3a0ffdfbffd5e77ea757fec7231df",
+  "reading": {
+    "en": {
+      "contribution": "The target states the two sign conditions of Conjecture 2 using the finite convolution of the Gamma-quotient coefficients.",
+      "credit": "D. B. Karp posed Conjecture 2 in the 17 September 2015 preprint. Corollary 1 credits Kalmykov and Karp for earlier results and establishes the full below-one branch and an integer-shift range above one.",
+      "motivation": "The pointwise logarithmic curvature of the normalized incomplete beta function is known. Karp asks whether the normalized first-parameter Turánian has the corresponding strict sign in every degree.",
+      "statement": "For the normalized incomplete beta function\n$$\nI_x(a,b)=\\frac{\\int_0^x t^{a-1}(1-t)^{b-1}\\,dt}{\\int_0^1 t^{a-1}(1-t)^{b-1}\\,dt},\n$$\nequation (1) gives the power series\n$$\ng(a,b;x)=x^{-a}(1-x)^{-b}I_x(a,b)=\\sum_{j=0}^{\\infty} c_j(a,b)x^j,\n\\qquad\nc_j(t,b)=\\frac{\\Gamma(t+b+j)}{\\Gamma(b)\\Gamma(t+j+1)}.\n$$\nFor positive real shifts $\\alpha,\\beta$, let $\\psi_n$ be the coefficient of $x^n$ in\n$$\ng(a+\\alpha,b;x)g(a+\\beta,b;x)-g(a,b;x)g(a+\\alpha+\\beta,b;x).\n$$\nEquivalently, by equation (6),\n$$\n\\psi_n=\\sum_{k=0}^n \\bigl[c_k(a+\\alpha,b)c_{n-k}(a+\\beta,b)\n-c_k(a,b)c_{n-k}(a+\\alpha+\\beta,b)\\bigr].\n$$\nIs it true that for every $a,b,\\alpha,\\beta>0$ and every integer $n\\ge0$,\n$$\n0<b<1\\implies\\psi_n<0,\\qquad\nb>1\\implies\\psi_n>0?\n$$\nThese two strict coefficient sign assertions express strict coefficient-wise Wright log-convexity and strict coefficient-wise Wright log-concavity, respectively, of $a\\mapsto g(a,b;x)$ as in Conjecture 2.",
+      "title": "Karp’s Conjecture 2 on first-parameter coefficient signs of the normalized incomplete beta function"
+    },
+    "zh": {
+      "contribution": "题面通过 Gamma 比值系数的有限卷积，表述猜想 2 的两个严格符号条件。",
+      "credit": "D. B. Karp 在 2015 年 9 月 17 日的预印本提出猜想 2。推论 1 引用 Kalmykov 与 Karp 的早期结果，给出 b 小于 1 的完整分支和 b 大于 1 时的整数位移范围。",
+      "motivation": "归一化不完全 Beta 函数的逐点对数凹凸性已有结论。Karp 进一步询问对第一参数作位移所得的归一化 Turán 差式是否在每一阶都具有相应的严格符号。",
+      "statement": "设归一化不完全 Beta 函数为\n$$\nI_x(a,b)=\\frac{\\int_0^x t^{a-1}(1-t)^{b-1}\\,dt}{\\int_0^1 t^{a-1}(1-t)^{b-1}\\,dt}\n$$\n由式 (1)，有幂级数展开\n$$\ng(a,b;x)=x^{-a}(1-x)^{-b}I_x(a,b)=\\sum_{j=0}^{\\infty} c_j(a,b)x^j,\n\\qquad\nc_j(t,b)=\\frac{\\Gamma(t+b+j)}{\\Gamma(b)\\Gamma(t+j+1)}\n$$\n对正实数位移 $\\alpha,\\beta$，记下列差式中 $x^n$ 的系数为 $\\psi_n$\n$$\ng(a+\\alpha,b;x)g(a+\\beta,b;x)-g(a,b;x)g(a+\\alpha+\\beta,b;x)\n$$\n等价地，由式 (6)，\n$$\n\\psi_n=\\sum_{k=0}^n \\bigl[c_k(a+\\alpha,b)c_{n-k}(a+\\beta,b)\n-c_k(a,b)c_{n-k}(a+\\alpha+\\beta,b)\\bigr]\n$$\n对任意 $a,b,\\alpha,\\beta>0$ 及任意非负整数 $n$，是否恒有\n$$\n0<b<1\\implies\\psi_n<0,\\qquad\nb>1\\implies\\psi_n>0\n$$\n这两个严格系数符号命题分别表达猜想 2 中 $a\\mapsto g(a,b;x)$ 的严格逐系数 Wright 对数凸性和严格逐系数 Wright 对数凹性。",
+      "title": "Karp 猜想 2：归一化不完全 Beta 函数第一参数的逐系数符号"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225500-1996-KarpIncompleteBetaFirstParameterCoefficientSigns",
+  "review_scope": {
+    "boundary_cases": "The zeroth coefficient is included. At b=1 the normalized series coefficients equal 1 and the difference vanishes, outside the two strict implications.",
+    "correspondence": {
+      "conclusion": "Strict negativity for 0<b<1 and strict positivity for b>1. These are the two coefficient-wise Wright conditions under the definition after (5).",
+      "correspondence": "The Lean coefficient and convolution agree term by term with (1) and (6). The two implications share the positivity and index quantifiers, which matches the source.",
+      "definitions": "The normalized series coefficient is Γ(t+b+j)/(Γ(b)Γ(t+j+1)). Its first-parameter Turánian has the finite Cauchy convolution difference psi.",
+      "hypotheses": "All four parameters are strictly positive reals. Every n is natural. The paper's 0<x<1 is the expansion domain and the coefficient is independent of x.",
+      "reviewer": "site-review-5xU6Y5LGD0DFb89SQ4aq6S-vOQeHqaAA5-26IOZNNb0",
+      "scope": "All of Conjecture 2, including arbitrary positive real shifts. Conjecture 1 applies to the second parameter and is a separate question.",
+      "source_statement": "D. B. Karp, arXiv:1509.05120v1, §3, p. 10, Conjecture 2, with equations (1), (5) and (6) on pp. 3 and 9."
+    },
+    "dependencies": "The target uses Mathlib's real Gamma function and finite sums. The coefficient reading follows from the common normalization factor and the Cauchy product.",
+    "domains": "a,b,α,β lie in the positive reals and n in ℕ. The finite convolution uses k in Finset.range (n+1).",
+    "nonvacuity": "Both b intervals contain positive numbers. The four real parameters permit arbitrary positive shifts. The original x interval contains 1/2 and is immaterial to the values of the coefficients.",
+    "preparer": "site-publication-7701e5af6dd3a0ffdfbffd5e77ea757fec7231df",
+    "reviewer": "site-review-5xU6Y5LGD0DFb89SQ4aq6S-vOQeHqaAA5-26IOZNNb0",
+    "source_sha256": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7",
+    "target_digest": "ec6220f7b371e41d86ee237e5231cb553fc0840e2ac48730a971218be2e4b3ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. B. Karp"
+    ],
+    "locator": "arXiv:1509.05120v1, §3, Conjecture 2 (p. 10), with equations (1) (p. 3), (5) and (6) (p. 9).",
+    "path": "README.md",
+    "prior_credit": "Karp posed Conjecture 2 in the 2015 preprint. In Corollary 1 he records the strict negativity for all positive real shifts when 0<b<1 (from Kalmykov–Karp [10, Theorem 3]) and strict positivity when b>1 for positive integral alpha with beta≥alpha−1 and beta>0, with references [10] and [11]. The full above-one branch with arbitrary positive real shifts is left conjectural there. TrureTuring contributors prove both branches in D5.S3.Analytic.IncompleteBetaShape.Result.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e using a beta-mixture and shape-imbalance comparison.",
+    "revision": "7701e5af6dd3a0ffdfbffd5e77ea757fec7231df",
+    "sha256": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7"
+  },
+  "source_digest": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7",
+  "sources": {
+    "README.md": {
+      "sha256": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\nopen scoped BigOperators\n\n/-- The degree-j coefficient in the normalized incomplete beta series, equation (1). -/\nnoncomputable def KarpIncompleteBetaFirst.coeff (a b : ℝ) (j : ℕ) : ℝ :=\n  Real.Gamma (a + b + j) / (Real.Gamma b * Real.Gamma (a + j + 1))\n\n/-- The degree-n coefficient of the normalized first-parameter Turánian, equation (6). -/\nnoncomputable def KarpIncompleteBetaFirst.psi (a b α β : ℝ) (n : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (n + 1),\n    (coeff (a + α) b k * coeff (a + β) b (n - k) -\n      coeff a b k * coeff (a + α + β) b (n - k))\n\n/-- Karp's Conjecture 2, covering both strict coefficient signs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b α β : ℝ, 0 < a → 0 < b → 0 < α → 0 < β →\n    ∀ n : ℕ, (b < 1 → KarpIncompleteBetaFirst.psi a b α β n < 0) ∧\n      (1 < b → 0 < KarpIncompleteBetaFirst.psi a b α β n)\n",
+    "state": "preparing",
+    "target_digest": "ec6220f7b371e41d86ee237e5231cb553fc0840e2ac48730a971218be2e4b3ad"
+  },
+  "target_id": "proposition"
+}
