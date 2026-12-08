@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 the quotient is Γ(t+b)/(Γ(b)Γ(t+1)). At b=1 the two parameter-dependent Gamma factors coincide and Γ(1)=1.",
+      "clause": "normalized-beta-coefficients",
+      "conclusion": "Lean uses the same Gamma quotient, with the denominator factors in the same order.",
+      "definitions": "Equation (1) divides the normalized incomplete beta function by x^a(1−x)^b and gives this real Gamma quotient as the j-th coefficient.",
+      "dependencies": "Karp's equation (1), real Gamma, and coercion from ℕ to ℝ.",
+      "hypotheses": "For the applications in the target, each first argument is positive by positivity of the base parameter and the shifts, and b is positive.",
+      "nonvacuity": "Gamma is strictly positive at all the denominator arguments used here, so real division agrees with the ordinary quotient.",
+      "quantifiers": "Every natural j is allowed at positive real t and b. The argument called t in the displayed coefficient is named a in the definition.",
+      "scope_and_credit": "D. B. Karp, arXiv:1509.05120v1, §1, equation (1), p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the sum contains one term. At k=n the second index is 0. Natural subtraction here never truncates a negative integer.",
+      "clause": "first-parameter-convolution",
+      "conclusion": "Both product orders and the subtraction order reproduce equation (6).",
+      "definitions": "The four factors shift only a and retain b. Their x^a(1−x)^b factors give the common x^(2a+α+β)(1−x)^(2b). After dividing, the Cauchy product coefficient is the finite sum in psi.",
+      "dependencies": "Uses the Gamma quotient and the Cauchy product of the series in equation (1).",
+      "hypotheses": "The original expansion is for 0<x<1. The coefficient then depends only on the four positive real parameters and n.",
+      "nonvacuity": "The expansion interval contains x=1/2 and has a positive common prefactor throughout.",
+      "quantifiers": "For every n : ℕ sum over k from 0 through n inclusive.",
+      "scope_and_credit": "Karp, §3, equation (6), p. 9. The second-parameter convolution in equation (4) belongs to Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes n=0. Endpoints b=0 and b=1 are outside this branch.",
+      "clause": "strict-negative-sign-below-one",
+      "conclusion": "The coefficient is strictly negative. Under the definition after equation (5) this is strict coefficient-wise Wright log-convexity.",
+      "definitions": "The relevant value is the coefficient psi defined by the finite first-parameter convolution.",
+      "dependencies": "Uses the positivity prefix and the first-parameter convolution. The definition after equation (5) identifies its sign with the stated Wright property.",
+      "hypotheses": "The outer assumption 0<b combines with b<1. Both shifts are strictly positive real numbers.",
+      "nonvacuity": "For example a=α=β=1, b=1/2 and n=0 meet the assumptions.",
+      "quantifiers": "All positive real a,b,α,β and all natural n, with b<1 for this clause.",
+      "scope_and_credit": "Karp's Conjecture 2, p. 10. His Corollary 1, p. 11, gives this branch from Kalmykov–Karp [10, Theorem 3].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes n=0 and leaves b=1 outside the strict sign condition. At b=1 each convolution factor is 1 and psi is 0.",
+      "clause": "strict-positive-sign-above-one",
+      "conclusion": "The coefficient is strictly positive. Under the definition after equation (5) this is strict coefficient-wise Wright log-concavity.",
+      "definitions": "The same finite first-parameter convolution psi is used for this branch.",
+      "dependencies": "Uses the positivity prefix and the first-parameter convolution. The definition after equation (5) identifies its sign with the stated Wright property.",
+      "hypotheses": "Lean requires b>1 and permits arbitrary strictly positive real shifts, including equal or nonintegral shifts.",
+      "nonvacuity": "For example a=1, α=β=1/2, b=2 and n=0 meet the assumptions and lie outside the stated integer-shift restriction.",
+      "quantifiers": "All positive real a,b,α,β and all natural n, with b>1 for this clause.",
+      "scope_and_credit": "Karp's Conjecture 2, p. 10. Corollary 1 proves positivity for positive integral α and β>0 with β≥α−1, citing earlier work by Kalmykov and Karp. The frozen target includes arbitrary positive real shifts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "462e99b7207ac54861be97cb46b06a2c61441a877185adb77033283a9fa0090c",
+  "repository": "lean4human/L4H-20261208-225500-1996-KarpIncompleteBetaFirstParameterCoefficientSigns",
+  "reviewer_operation": "site-review-5xU6Y5LGD0DFb89SQ4aq6S-vOQeHqaAA5-26IOZNNb0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 2015 preprint's Conjecture 2 has two strict sign branches, both present in the formal target. Equation (6) has the same common factor for both products and equation (1) yields exactly the Gamma quotient used in Lean. The coefficients are independent of x, so quantifying over the paper's nonempty interval gives the same coefficient assertion. The description of strict coefficient-wise Wright log-convexity or log-concavity is given by these signs under the definition following equation (5). Section 3's question after equation (4) is the second-parameter Conjecture 1. Corollary 1 records the complete negative branch and a restricted positive branch, with the general positive branch posed in Conjecture 2.",
+  "source_digest": "618c61a26d8c4ddd80606116b86d510977a584f0c5e965ce16cddfeec572d8e7",
+  "target_id": "proposition"
+}
